@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Welcome, <span id="emp"></span></h1>
+  <button onclick="logout()">Logout</button>
+
+<script>
+const token = localStorage.getItem("token");
+
+fetch("/profile", {
+  headers: { Authorization: token }
+})
+.then(res => res.json())
+.then(data => {
+  if (!data.username) {
+    location.href = "login.html";
+  }
+  document.getElementById("emp").innerText = data.username;
+});
+
+function logout() {
+  localStorage.clear();
+  location.href = "login.html";
+}
+</script>
+</body>
+</html>
